@@ -4,82 +4,224 @@
   margin-top: -10rem;
   padding-top: 15rem;
   padding-bottom: 6rem;
+  overflow: hidden;
 
   @include respond(tab-land) {
     margin-top: 0;
     padding-top: 5rem;
   }
 
-  .skills-wrapper {
-    margin-top: 2rem;
+  @include respond(phone) {
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 4.5rem;
+  }
 
-    .row {
-      margin-bottom: 1rem;
+  .skills-stage {
+    position: relative;
+    width: 100%;
+    height: 26rem;
+    margin-top: 1.5rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    );
+
+    @include respond(big-desktop) {
+      height: 30rem;
+    }
+
+    @include respond(tab-port) {
+      height: 22rem;
+    }
+
+    @include respond(phone) {
+      height: 18rem;
     }
   }
 
-  .skill-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 2.5rem 2rem;
-    margin-bottom: 3rem;
-    height: calc(100% - 3rem);
-    border: 1px solid #eef2f6;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
+  .skills-ribbon {
+    position: absolute;
+    top: 50%;
+    left: -8%;
+    width: 116%;
+    padding: 1.8rem 0;
+    overflow: hidden;
 
-    &:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 28px rgba(2, 170, 176, 0.15);
-      border-color: rgba(2, 170, 176, 0.35);
+    @include respond(phone) {
+      left: -10%;
+      width: 120%;
+      padding: 0.9rem 0;
     }
 
-    &__header {
-      display: flex;
-      align-items: center;
-      margin-bottom: 1.8rem;
-      padding-bottom: 1.2rem;
-      border-bottom: 2px solid #f1f5f9;
+    &:hover .skills-marquee {
+      animation-play-state: paused;
+    }
 
-      i {
-        font-size: 2.2rem;
-        margin-right: 1.2rem;
-        @include supportColorForIE11();
+    &--primary {  
+      z-index: 2;
+      background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 12px 30px rgba(2, 170, 176, 0.25);
+      transform: translateY(-50%) rotate(-6deg);
+
+      @include respond(phone) {
+        transform: translateY(-50%) rotate(-6deg);
       }
 
-      h3 {
-        font-size: 2rem;
-        font-weight: 700;
-        margin: 0;
-        color: $dark-blue-text;
+      .skill-pill {
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        color: $white-color;
+
+        &::before {
+          background: $white-color;
+          box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+        }
+
+        &:hover {
+          background: $white-color;
+          color: $primary-color;
+          border-color: $white-color;
+          transform: translateY(-2px);
+
+          &::before {
+            background: $primary-color;
+            box-shadow: none;
+          }
+        }
       }
     }
 
-    &__tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-
-    &__tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.6rem 1.4rem;
+    &--secondary {
+      z-index: 1;
       background: #f8fafc;
-      color: #334155;
-      font-size: 1.4rem;
-      font-weight: 600;
-      border-radius: 20px;
-      border: 1px solid #e2e8f0;
-      transition: all 0.25s ease;
+      border-top: 1.5px solid rgba($primary-color, 0.42);
+      border-bottom: 1.5px solid rgba($primary-color, 0.42);
+      box-shadow: 0 10px 26px rgba(2, 170, 176, 0.1);
+      transform: translateY(-50%) rotate(6deg);
 
-      &:hover {
-        background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
-        color: #ffffff;
-        border-color: transparent;
-        transform: translateY(-2px);
+      @include respond(phone) {
+        transform: translateY(-50%) rotate(6deg);
+      }
+
+      .skill-pill {
+        background: $white-color;
+        border: 1px solid rgba($primary-color, 0.35);
+        color: $dark-blue-text;
+
+        &::before {
+          background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+        }
+
+        &:hover {
+          background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+          color: $white-color;
+          border-color: transparent;
+          transform: translateY(-2px);
+
+          &::before {
+            background: $white-color;
+          }
+        }
+      }
+    }
+  }
+
+  .skills-marquee {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+
+    &--left {
+      animation: skillsScrollLeft 36s linear infinite;
+    }
+
+    &--right {
+      animation: skillsScrollRight 36s linear infinite;
+    }
+
+    &__group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 1.6rem;
+      padding-right: 1.6rem;
+
+      @include respond(phone) {
+        gap: 1rem;
+        padding-right: 1rem;
+      }
+    }
+  }
+
+  .skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+      transform 0.25s ease;
+
+    &::before {
+      content: "";
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+
+    @include respond(phone) {
+      padding: 0.5rem 1.2rem;
+      gap: 0.6rem;
+      font-size: 1.3rem;
+
+      &::before {
+        width: 0.55rem;
+        height: 0.55rem;
       }
     }
   }
 }
 
+@keyframes skillsScrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes skillsScrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #skills .skills-marquee {
+    animation-play-state: paused;
+  }
+}

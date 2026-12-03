@@ -72,10 +72,9 @@ export const targetElements = [
     },
   },
   {
-    element: ".skill-card",
+    element: ".skills-stage",
     animation: {
       delay: 400,
-      interval: 150,
       origin: "bottom",
     },
   },
